@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #818CF8;
+  --color-primary-hover: #A5B4FC;
+  --color-secondary: #F472B6;
+  --color-background: #0F172A;
+  --color-surface: #1E293B;
+  --color-text-main: #F8FAFC;
+  --color-text-muted: #94A3B8;
+  --color-border: #334155;
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-background)] text-[var(--color-text-main)] antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-[var(--color-surface)]/70 backdrop-blur-md border border-[var(--color-border)] shadow-lg;
+  }
+  
+  .glass-dark {
+    @apply bg-[#0F172A]/80 backdrop-blur-md border border-[var(--color-border)] shadow-xl;
+  }
+}
