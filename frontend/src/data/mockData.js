@@ -1,3 +1,5 @@
+export const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=800&q=80';
+
 export const products = [
   {
     id: '1',

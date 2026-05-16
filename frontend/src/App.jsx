@@ -7,8 +7,13 @@ import Products from './pages/Products';
 import ProductDetails from './pages/ProductDetails';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
+import Login from './pages/Login';
+import AdminLogin from './pages/AdminLogin';
+import Register from './pages/Register';
+import Admin from './pages/Admin';
 
 function App() {
+  console.log('App Rendering...');
   return (
     <BrowserRouter>
       <Routes>
@@ -18,6 +23,10 @@ function App() {
           <Route path="products/:id" element={<ProductDetails />} />
           <Route path="cart" element={<Cart />} />
           <Route path="checkout" element={<Checkout />} />
+          <Route path="login" element={<Login />} />
+          <Route path="admin-login" element={<AdminLogin />} />
+          <Route path="register" element={<Register />} />
+          <Route path="admin" element={<Admin />} />
         </Route>
       </Routes>
     </BrowserRouter>

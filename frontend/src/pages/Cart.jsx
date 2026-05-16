@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trash2, ArrowRight, ShoppingBag, ShieldCheck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { FALLBACK_IMAGE } from '../data/mockData';
 
 const Cart = () => {
   const navigate = useNavigate();
@@ -56,7 +57,7 @@ const Cart = () => {
                 <li key={item.id} className="p-6 flex flex-col sm:grid sm:grid-cols-6 gap-4 items-center">
                   <div className="col-span-3 w-full flex items-center space-x-4">
                     <Link to={`/products/${item.id}`} className="flex-shrink-0 w-20 h-20 bg-[var(--color-background)] rounded-xl overflow-hidden border border-[var(--color-border)]">
-                      <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                      <img src={item.image || FALLBACK_IMAGE} alt={item.name} className="w-full h-full object-cover" onError={(e) => { e.target.src = FALLBACK_IMAGE; }} />
                     </Link>
                     <div className="flex-grow">
                       <Link to={`/products/${item.id}`} className="text-base font-bold text-text-main hover:text-primary transition-colors line-clamp-1">

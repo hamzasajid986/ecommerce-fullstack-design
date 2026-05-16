@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { products as mockProducts } from '../data/mockData';
+import { products as mockProducts, FALLBACK_IMAGE } from '../data/mockData';
 import { ArrowLeft, ShoppingCart, ShieldCheck, Truck, RefreshCcw, Star } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
@@ -16,10 +16,11 @@ const ProductDetails = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/products/${id}`);
+        const res = await fetch(`/api/products/${id}`);
         if (!res.ok) throw new Error('Product not found on backend');
         const data = await res.json();
-        setProduct(data);
+        const normalizedProduct = { ...data, id: data._id || data.id };
+        setProduct(normalizedProduct);
       } catch (error) {
         console.error("Failed to fetch product from backend, trying mock data.", error);
         const foundProduct = mockProducts.find(p => p.id === id);
@@ -41,12 +42,12 @@ const ProductDetails = () => {
   }
 
   // Placeholder images for gallery
-  const images = [
-    product.image,
-    `https://source.unsplash.com/random/800x800/?${product.category.split(' ')[0]}&1`,
-    `https://source.unsplash.com/random/800x800/?${product.category.split(' ')[0]}&2`,
-    `https://source.unsplash.com/random/800x800/?${product.category.split(' ')[0]}&3`,
-  ];
+  const images = product ? [
+    product.image || 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=800&q=80',
+    `https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80`,
+    `https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800&q=80`,
+    `https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800&q=80`,
+  ] : [];
 
   const handleAddToCart = () => {
     addToCart(product, quantity);
@@ -87,7 +88,7 @@ const ProductDetails = () => {
                   src={img} 
                   alt={`${product.name} ${idx + 1}`} 
                   className="w-full h-full object-cover"
-                  onError={(e) => { e.target.src = product.image; }}
+                  onError={(e) => { e.target.src = product.image || FALLBACK_IMAGE; }}
                 />
               </button>
             ))}

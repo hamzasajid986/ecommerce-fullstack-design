@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { products as mockProducts, categories } from '../data/mockData';
+import { products as mockProducts, categories, FALLBACK_IMAGE } from '../data/mockData';
 import { Filter, ShoppingBag, Search } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
@@ -15,10 +15,12 @@ const Products = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/products');
+        const res = await fetch('/api/products');
         if (!res.ok) throw new Error('Network response was not ok');
         const data = await res.json();
-        setProducts(data);
+        // Normalize _id to id if coming from backend
+        const normalizedData = data.map(p => ({ ...p, id: p._id || p.id }));
+        setProducts(normalizedData);
       } catch (error) {
         console.error("Failed to fetch from backend, using mock data.", error);
         setProducts(mockProducts);
@@ -146,9 +148,10 @@ const Products = () => {
                   <div className="relative h-56 overflow-hidden bg-[var(--color-background)]">
                     <Link to={`/products/${product.id}`}>
                       <img 
-                        src={product.image} 
+                        src={product.image || FALLBACK_IMAGE} 
                         alt={product.name} 
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        onError={(e) => { e.target.src = FALLBACK_IMAGE; }}
                       />
                     </Link>
                     <button 
